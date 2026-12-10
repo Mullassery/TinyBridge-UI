@@ -1,7 +1,7 @@
 # Security Vulnerability Audit - TinyBridge-UI
 
 **Audit Date:** 2026-10-27
-**Repository:** /Users/georgimullassery/Desktop/Projects/TinyBridge-UI
+**Repository:** https://github.com/Mullassery/TinyBridge-UI
 **Total Findings:** 2
 
 ## Summary

@@ -50,7 +50,7 @@ entirely if it has no `description`.
 
 - `~/.config/opencode/opencode.json` — exists, contains an Ollama provider
   config and a `permission.external_directory` allow for
-  `/Users/georgimullassery/Desktop/**`. **Preserved, not modified.**
+  `Desktop/**`. **Preserved, not modified.**
 - `~/.claude/skills/` — does not exist.
 - `~/.agents/skills/` — does not exist.
 - `~/Desktop/Projects/tinybridge/.opencode/` — exists but contains only a

@@ -1,6 +1,6 @@
 # Production Readiness Assessment: TinyBridge-UI
 
-**Repository:** /Users/georgimullassery/Desktop/Projects/TinyBridge-UI
+**Repository:** https://github.com/Mullassery/TinyBridge-UI
 **Assessment Date:** 2026-10-27T06:21:28Z
 **Assessment Type:** Read-only audit (no source code modifications)
 
