@@ -246,6 +246,29 @@ func runAllTests() async throws {
         let redactedIP = redactor.redact(withIP)
         checkTrue(redactedIP.contains("[REDACTED_IP]"), "redacts IP")
 
+        let secretForms: [(String, String)] = [
+            ("{\"password\": \"hunter2\", \"api_key\": \"sk-live-abc\"}", "JSON"),
+            ("GITHUB_TOKEN=ghp_abc123", "prefixed env token"),
+            ("db_password=hunter2", "prefixed password"),
+            ("password=hunter2", "plain password"),
+            ("client_secret: 's3cr3t value'", "YAML quoted with space"),
+            ("AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI", "AWS secret env"),
+            ("export API-KEY=\"abc123\"", "shell export"),
+        ]
+        for (text, form) in secretForms {
+            let out = redactor.redact(text)
+            checkTrue(out.contains("[REDACTED]"), "redacts \(form)")
+            for leaked in ["hunter2", "sk-live-abc", "ghp_abc123", "s3cr3t", "wJalrXUtnFEMI", "abc123"] {
+                checkFalse(out.contains(leaked), "\(form): \(leaked) gone")
+            }
+        }
+        check(
+            redactor.redact("{\"password\": \"hunter2\"}"),
+            "{\"password\": \"[REDACTED]\"}",
+            "JSON stays valid"
+        )
+        check(redactor.redact("tokens_used: 512, password_hint: none"), "tokens_used: 512, password_hint: none", "similar names kept")
+
         let withHome = "/Users/georgi/.config/file"
         let redactedHome = redactor.redact(withHome)
         checkTrue(redactedHome.contains("/Users/[USER]"), "redacts home path")

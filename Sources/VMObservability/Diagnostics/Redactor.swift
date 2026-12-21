@@ -26,10 +26,13 @@ public struct Redactor: Sendable {
         // Authorization / bearer tokens.
         Rule("(?i)bearer\\s+[A-Za-z0-9._\\-]+", "Bearer [REDACTED]"),
         Rule("(?i)authorization\\s*[:=]\\s*\\S+", "authorization: [REDACTED]"),
-        // Common secret assignments: token=..., password=..., api_key=...
+        // Secret assignments in env, YAML, INI and JSON form, including
+        // prefixed names: token=..., GITHUB_TOKEN=..., db_password: ...,
+        // "api_key": "...". The key may end in a closing quote before the
+        // separator; a quoted value is replaced inside its quotes.
         Rule(
-            "(?i)\\b(api[_-]?key|token|password|passwd|secret|client[_-]?secret)\\b\\s*[:=]\\s*[\"']?([^\\s\"']+)[\"']?",
-            "$1=[REDACTED]"
+            "(?i)\\b([A-Za-z0-9_.\\-]*?(?:api[_-]?key|access[_-]?key|private[_-]?key|token|password|passwd|pwd|secret|client[_-]?secret|credentials?))([\"']?)(\\s*[:=]\\s*)(?:([\"'])(?:(?!\\4).)*\\4|[^\\s,;}\"']+)",
+            "$1$2$3$4[REDACTED]$4"
         ),
         // AWS-style access keys.
         Rule("\\bAKIA[0-9A-Z]{16}\\b", "[REDACTED_AWS_KEY_ID]"),
