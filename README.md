@@ -1,9 +1,17 @@
 # TinyBridge-UI
 
-[![CI](../TinyBridge-UI/actions/workflows/ci.yml/badge.svg)](../TinyBridge-UI/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+<!-- badges:start -->
+[![License](https://img.shields.io/github/license/Mullassery/TinyBridge-UI)](https://github.com/Mullassery/TinyBridge-UI/blob/main/LICENSE)
+
+[![CI](https://github.com/Mullassery/TinyBridge-UI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mullassery/TinyBridge-UI/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey.svg)](https://www.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/swift-5.10%2B-orange.svg)](https://swift.org)
+
+[![GitHub Stars](https://img.shields.io/github/stars/Mullassery/TinyBridge-UI?style=social)](https://github.com/Mullassery/TinyBridge-UI/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Mullassery/TinyBridge-UI?style=social)](https://github.com/Mullassery/TinyBridge-UI/forks)
+[![Last Commit](https://img.shields.io/github/last-commit/Mullassery/TinyBridge-UI)](https://github.com/Mullassery/TinyBridge-UI/commits/main)
+[![Open Issues](https://img.shields.io/github/issues/Mullassery/TinyBridge-UI)](https://github.com/Mullassery/TinyBridge-UI/issues)
+<!-- badges:end -->
 
 Native macOS menu-bar manager for TinyBridge micro-VMs running on Apple
 Silicon through Apple's Virtualization.framework.
