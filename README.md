@@ -119,6 +119,18 @@ TinyBridge-UI (SwiftUI)  ── JSON-RPC 2.0  ──  tinybridged (Rust daemon)
 The UI and TinyBridge core are architecturally separate. The UI never touches
 Virtualization.framework.
 
+## What is tested
+
+**Well**: automated tests run the real code, including failures, against the real database or service it needs. **Partly**: only some paths are tested, or a local stand-in replaces the outside service. **No**: no automated test runs it. Try anything not marked **Well** with your own setup before you rely on it.
+
+| Area | Tested | How | Not tested |
+|---|---|---|---|
+| State of each machine, reconnecting, checks | **Partly** | The app's own test program | The real TinyBridge service |
+| Hiding keys and tokens in reports | **Partly** | The app's own test program | No known gap |
+| Windows and menus | **No** | No test | No known gap |
+
+Last checked: 2026-12-23.
+
 ## License
 
 Apache License 2.0. See the TinyBridge core repository's LICENSE for the
